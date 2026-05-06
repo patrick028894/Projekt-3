@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Shop</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <h2 id="shopTitle">Elite Shop</h2>
+
+    <button onclick="showPage('home')">Startseite</button>
+    <button onclick="showCategory('fashion')">Fashion</button>
+    <button onclick="showCategory('tech')">Technik</button>
+    <button onclick="showCategory('home')">Lifestyle</button>
+
+    <div class="bottom-admin">
+        <button onclick="showPage('adminLogin')">Adminmenu</button>
+    </div>
+</div>
+
+<div class="main">
+
+    <div id="homePage" class="page active">
+        <div class="hero">
+            <h1 id="heroTitle">Willkommen im Elite Shop</h1>
+            <p id="heroText">Moderne Produkte, übersichtlich dargestellt und einfach zu verwalten.</p>
+        </div>
+        <div class="products" id="productContainer"></div>
+    </div>
+
+    <div id="productPage" class="page"></div>
+
+    <div id="adminLoginPage" class="page">
+        <div class="card">
+            <h2>Admin Login</h2>
+            <input type="password" id="adminCode" placeholder="Code">
+            <button onclick="login()">Öffnen</button>
+            <p id="loginText"></p>
+        </div>
+    </div>
+
+    <div id="adminPage" class="page">
+        <div class="card">
+            <h2>Shop bearbeiten</h2>
+            <input id="editShopTitle" placeholder="Shopname">
+            <input id="editHeroTitle" placeholder="Große Überschrift">
+            <textarea id="editHeroText" placeholder="Startseitentext"></textarea>
+            <button onclick="saveTexts()">Texte speichern</button>
+        </div>
+
+        <div class="card">
+            <h2>Design bearbeiten</h2>
+
+            <label>Hintergrundfarbe</label>
+            <input type="color" id="bgColor">
+
+            <label>Menüfarbe</label>
+            <input type="color" id="sidebarColor">
+
+            <label>Buttonfarbe</label>
+            <input type="color" id="buttonColor">
+
+            <label>Textfarbe</label>
+            <input type="color" id="textColor">
+
+            <button onclick="saveDesign()">Design speichern</button>
+            <button onclick="resetDesign()">Design zurücksetzen</button>
+        </div>
+
+        <div class="card">
+            <h2>Produkt hinzufügen</h2>
+
+            <input id="name" placeholder="Produktname">
+            <input id="price" placeholder="Preis">
+            <input id="image" placeholder="Bildlink">
+            <textarea id="desc" placeholder="Beschreibung"></textarea>
+
+            <select id="category">
+                <option value="fashion">Fashion</option>
+                <option value="tech">Technik</option>
+                <option value="home">Lifestyle</option>
+            </select>
+
+            <button onclick="addProduct()">Speichern</button>
+        </div>
+
+        <div class="card">
+            <h2>Produkte verwalten</h2>
+            <div id="adminProducts"></div>
+        </div>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
